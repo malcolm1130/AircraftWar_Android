@@ -77,19 +77,11 @@ public class MusicService{
             bgmMediaPlayer.stop();
 //            bgmMediaPlayer.release();
         }
-
-
     }
-
     public void stopBossBgm() {
         if (bgmBossMediaPlayer != null && bgmBossMediaPlayer.isPlaying()){
             bgmBossMediaPlayer.stop();
 //            bgmBossMediaPlayer.release();
         }
-
-
     }
-
-
-
 }

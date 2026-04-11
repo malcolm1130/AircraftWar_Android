@@ -16,12 +16,14 @@ public class ScatterShootStrategy implements ShootStrategy{
         int x = locationX;
         int y = locationY + direction*2;
         double speedx;
-        double speedy = speedY + direction*10;
+        double speedy = (direction > 0) ? (speedY + direction*5) : (speedY + direction*10);
         BaseBullet bullet;
         for(int i=0; i<shootNum; i++){
             // 子弹发射位置相对飞机位置向前偏移
             // 多个子弹横向分散
-            speedx = (direction>0)? speedX + (i-1)*2 : (i-1)*2;
+            if(i == 0)  speedx = -2;
+            else if(i == 1) speedx = 0;
+            else speedx = 2;
 
             if(direction>0){
                 bullet = new EnemyBullet(x + (i*2 - shootNum + 1)*10, y, speedx, speedy, power);

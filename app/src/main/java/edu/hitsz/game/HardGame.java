@@ -9,6 +9,7 @@ import edu.hitsz.activity.MainActivity;
 import edu.hitsz.application.ImageManager;
 import edu.hitsz.factory.BossEnemyFactory;
 import edu.hitsz.factory.EliteEnemyFactory;
+import edu.hitsz.factory.ElitePlusEnemyFactory;
 import edu.hitsz.factory.MobEnemyFactory;
 
 public class HardGame extends Game {
@@ -17,13 +18,10 @@ public class HardGame extends Game {
         this.backGround = ImageManager.BACKGROUND3_IMAGE;
         cycleDuration = 400;
         enemyMaxNumber = 8;
-        probability = 0.60;
         threshold = 300;
         BOSS_ENEMY_HP = 500;
     }
 
-    private int MOB_ENEMY_HP = 30;
-    private int ELITE_ENEMY_HP = 60;
     private int BossNum=0;
 
     @Override
@@ -45,12 +43,17 @@ public class HardGame extends Game {
     @Override
     protected void addEnemy() {
         if (enemyAircrafts.size() < enemyMaxNumber) {
-            if (Math.random() <= probability) {
-                factory = new EliteEnemyFactory();
-                enemyAircrafts.add(factory.createAircraft(0, 12, ELITE_ENEMY_HP));
-            } else {
+            if(Math.random() > 0.5){
                 factory = new MobEnemyFactory();
-                enemyAircrafts.add(factory.createAircraft(0, 10, MOB_ENEMY_HP));
+                enemyAircrafts.add(factory.createAircraft(0,3,20));
+            }
+            else if (Math.random() < 0.6){
+                factory = new EliteEnemyFactory();
+                enemyAircrafts.add(factory.createAircraft(0,4,40));
+            }
+            else{
+                factory = new ElitePlusEnemyFactory();
+                enemyAircrafts.add(factory.createAircraft(0,4,40));
             }
         }
     }

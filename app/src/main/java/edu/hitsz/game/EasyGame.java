@@ -6,6 +6,7 @@ import android.os.Handler;
 import java.io.IOException;
 
 import edu.hitsz.application.ImageManager;
+import edu.hitsz.factory.ElitePlusEnemyFactory;
 import edu.hitsz.factory.EliteEnemyFactory;
 import edu.hitsz.factory.MobEnemyFactory;
 
@@ -21,12 +22,17 @@ public class EasyGame extends Game {
     @Override
     protected void addEnemy() {
         if (enemyAircrafts.size() < enemyMaxNumber){
-            if(Math.random() <= probability){
-                factory = new EliteEnemyFactory();
-                enemyAircrafts.add(factory.createAircraft(0,8,40));
-            }else{
+            if(Math.random() > 0.5){
                 factory = new MobEnemyFactory();
-                enemyAircrafts.add(factory.createAircraft(0,6,20));
+                enemyAircrafts.add(factory.createAircraft(0,3,20));
+            }
+            else if (Math.random() < 0.8){
+                factory = new EliteEnemyFactory();
+                enemyAircrafts.add(factory.createAircraft(0,4,40));
+            }
+            else{
+                factory = new ElitePlusEnemyFactory();
+                enemyAircrafts.add(factory.createAircraft(0,4,40));
             }
         }
     }

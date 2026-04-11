@@ -3,7 +3,7 @@ package edu.hitsz.factory;
 import edu.hitsz.activity.MainActivity;
 import edu.hitsz.aircraft.AbstractAircraft;
 import edu.hitsz.aircraft.BossEnemy;
-import edu.hitsz.strategy.ScatterShootStrategy;
+import edu.hitsz.strategy.RingShootStrategy;
 
 public class BossEnemyFactory implements AircraftFactory{
 
@@ -17,7 +17,7 @@ public class BossEnemyFactory implements AircraftFactory{
                 speedY,
                 hp
         );
-        bossEnemy.setStrategy(new ScatterShootStrategy());
+        bossEnemy.setStrategy(new RingShootStrategy());
         return bossEnemy;
     }
 }

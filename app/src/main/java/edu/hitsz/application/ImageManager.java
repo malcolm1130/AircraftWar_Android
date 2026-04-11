@@ -9,6 +9,7 @@ import edu.hitsz.R;
 import edu.hitsz.activity.MainActivity;
 import edu.hitsz.aircraft.BossEnemy;
 import edu.hitsz.aircraft.EliteEnemy;
+import edu.hitsz.aircraft.ElitePlusEnemy;
 import edu.hitsz.aircraft.HeroAircraft;
 import edu.hitsz.aircraft.MobEnemy;
 import edu.hitsz.bullet.EnemyBullet;
@@ -41,6 +42,7 @@ public class ImageManager {
     public static Bitmap ENEMY_BULLET_IMAGE;
     public static Bitmap MOB_ENEMY_IMAGE;
     public static Bitmap ELITE_IMAGE;
+    public static Bitmap ELITE_PLUS_IMAGE;
     public static Bitmap BOSS_IMAGE;
     public static Bitmap PROP_BLOOD_IMAGE;
     public static Bitmap PROP_BOMB_IMAGE;
@@ -54,6 +56,7 @@ public class ImageManager {
         ImageManager.HERO_IMAGE = BitmapFactory.decodeResource(context.getResources(), R.drawable.hero);
         ImageManager.MOB_ENEMY_IMAGE = BitmapFactory.decodeResource(context.getResources(), R.drawable.mob);
         ImageManager.ELITE_IMAGE = BitmapFactory.decodeResource(context.getResources(), R.drawable.elite);
+        ImageManager.ELITE_PLUS_IMAGE = BitmapFactory.decodeResource(context.getResources(), R.drawable.eliteplus);
         ImageManager.BOSS_IMAGE = BitmapFactory.decodeResource(context.getResources(), R.drawable.boss);
         ImageManager.HERO_BULLET_IMAGE = BitmapFactory.decodeResource(context.getResources(), R.drawable.bullet_hero);
         ImageManager.ENEMY_BULLET_IMAGE = BitmapFactory.decodeResource(context.getResources(), R.drawable.bullet_enemy);
@@ -66,6 +69,7 @@ public class ImageManager {
         CLASSNAME_IMAGE_MAP.put(HeroBullet.class.getName(), HERO_BULLET_IMAGE);
         CLASSNAME_IMAGE_MAP.put(EnemyBullet.class.getName(), ENEMY_BULLET_IMAGE);
         CLASSNAME_IMAGE_MAP.put(EliteEnemy.class.getName(), ELITE_IMAGE);
+        CLASSNAME_IMAGE_MAP.put(ElitePlusEnemy.class.getName(), ELITE_PLUS_IMAGE);
         CLASSNAME_IMAGE_MAP.put(BossEnemy.class.getName(),BOSS_IMAGE);
         CLASSNAME_IMAGE_MAP.put(BloodProp.class.getName(),PROP_BLOOD_IMAGE);
         CLASSNAME_IMAGE_MAP.put(BombProp.class.getName(),PROP_BOMB_IMAGE);

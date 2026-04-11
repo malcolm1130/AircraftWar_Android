@@ -20,7 +20,7 @@ public class StraightShootStrategy implements ShootStrategy {
         int x = locationX;
         int y = locationY + direction*2;
         int speedx = 0;
-        double speedy = speedY + direction*10;
+        double speedy = (direction > 0) ? (speedY + direction*5) : (speedY + direction*10);
         BaseBullet bullet;
         for(int i=0; i<shootNum; i++){
             // 子弹发射位置相对飞机位置向前偏移
