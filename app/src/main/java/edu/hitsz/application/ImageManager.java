@@ -17,6 +17,7 @@ import edu.hitsz.bullet.HeroBullet;
 import edu.hitsz.prop.BloodProp;
 import edu.hitsz.prop.BombProp;
 import edu.hitsz.prop.BulletProp;
+import edu.hitsz.prop.BulletPlusProp;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -47,6 +48,7 @@ public class ImageManager {
     public static Bitmap PROP_BLOOD_IMAGE;
     public static Bitmap PROP_BOMB_IMAGE;
     public static Bitmap PROP_BULLET_IMAGE;
+    public static Bitmap PROP_BULLET_PLUS_IMAGE;
 
     public static void initImage(Context context){
 
@@ -61,6 +63,7 @@ public class ImageManager {
         ImageManager.HERO_BULLET_IMAGE = BitmapFactory.decodeResource(context.getResources(), R.drawable.bullet_hero);
         ImageManager.ENEMY_BULLET_IMAGE = BitmapFactory.decodeResource(context.getResources(), R.drawable.bullet_enemy);
         ImageManager.PROP_BULLET_IMAGE = BitmapFactory.decodeResource(context.getResources(), R.drawable.prop_bullet);
+        ImageManager.PROP_BULLET_PLUS_IMAGE = BitmapFactory.decodeResource(context.getResources(), R.drawable.prop_bulletplus);
         ImageManager.PROP_BLOOD_IMAGE = BitmapFactory.decodeResource(context.getResources(), R.drawable.prop_blood);
         ImageManager.PROP_BOMB_IMAGE = BitmapFactory.decodeResource(context.getResources(), R.drawable.prop_bomb);
 
@@ -74,6 +77,7 @@ public class ImageManager {
         CLASSNAME_IMAGE_MAP.put(BloodProp.class.getName(),PROP_BLOOD_IMAGE);
         CLASSNAME_IMAGE_MAP.put(BombProp.class.getName(),PROP_BOMB_IMAGE);
         CLASSNAME_IMAGE_MAP.put(BulletProp.class.getName(),PROP_BULLET_IMAGE);
+        CLASSNAME_IMAGE_MAP.put(BulletPlusProp.class.getName(),PROP_BULLET_PLUS_IMAGE);
     }
 
     public static Bitmap get(String className){

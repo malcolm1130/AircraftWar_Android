@@ -5,12 +5,14 @@ import edu.hitsz.basic.Observer;
 import edu.hitsz.bullet.BaseBullet;
 import edu.hitsz.factory.BloodPropFactory;
 import edu.hitsz.factory.BombPropFactory;
+import edu.hitsz.factory.BulletPlusPropFactory;
 import edu.hitsz.factory.BulletPropFactory;
 import edu.hitsz.game.Game;
 import edu.hitsz.prop.AbstractProp;
 
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Random;
 
 /**
  * 精英敌机
@@ -58,18 +60,18 @@ public class EliteEnemy extends AbstractAircraft implements Observer {
     public List<AbstractProp> dropProps() {
         List<AbstractProp> resprop = new LinkedList<AbstractProp>();
         //工厂模式
-        if(Math.random()<0.3){
+        if(Math.random()<0.25){
             propfactory = new BloodPropFactory();
-        }else if(Math.random()<0.6 && Math.random()>=0.3){
+        }else if(Math.random()<0.50 && Math.random()>=0.25){
             propfactory = new BombPropFactory();
-        }else if(Math.random()<0.9 && Math.random()>=0.6){
+        }else if(Math.random()<0.75 && Math.random()>=0.50){
             propfactory = new BulletPropFactory();
+        }else if(Math.random()<0.90 && Math.random()>=0.75){
+            propfactory = new BulletPlusPropFactory();
         }
-
         if(propfactory != null){
             resprop.add(propfactory.createProp(this.locationX, this.locationY));
         }
-
         return resprop;
     }
 

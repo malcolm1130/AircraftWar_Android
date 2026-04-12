@@ -4,12 +4,14 @@ import edu.hitsz.basic.Observer;
 import edu.hitsz.bullet.BaseBullet;
 import edu.hitsz.factory.BloodPropFactory;
 import edu.hitsz.factory.BombPropFactory;
+import edu.hitsz.factory.BulletPlusPropFactory;
 import edu.hitsz.factory.BulletPropFactory;
 import edu.hitsz.game.Game;
 import edu.hitsz.prop.AbstractProp;
 
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Random;
 
 public class BossEnemy extends AbstractAircraft implements Observer {
 
@@ -47,14 +49,15 @@ public class BossEnemy extends AbstractAircraft implements Observer {
         List<AbstractProp> resprop = new LinkedList<AbstractProp>();
         for(int i=0; i<propNum; i++) {
             //工厂模式
-            if (Math.random() < 0.33) {
+            if (Math.random() < 0.30) {
                 propfactory = new BloodPropFactory();
-            } else if (Math.random() < 0.67 && Math.random() >= 0.33) {
+            } else if (Math.random() < 0.60 && Math.random() >= 0.30) {
                 propfactory = new BombPropFactory();
-            } else {
+            } else if (Math.random() < 0.90 && Math.random() >= 0.60) {
                 propfactory = new BulletPropFactory();
+            } else {
+                propfactory = new BulletPlusPropFactory();
             }
-
             resprop.add(propfactory.createProp(this.locationX + (i - 1) * 50, this.locationY));
         }
         return resprop;

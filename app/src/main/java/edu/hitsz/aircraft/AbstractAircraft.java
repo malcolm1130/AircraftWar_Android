@@ -32,6 +32,10 @@ public abstract class AbstractAircraft extends AbstractFlyingObject {
         this.shootStrategy = shootStrategy;
     }
 
+    public ShootStrategy getStrategy(){
+        return this.shootStrategy;
+    }
+
     public List<BaseBullet> executeStrategy(int locationX, int locationY, double speedX, double speedY,int direction){
         return shootStrategy.shootAction(locationX, locationY, speedX, speedY, direction);
     }
