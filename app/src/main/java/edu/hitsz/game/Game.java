@@ -78,8 +78,9 @@ public abstract class Game extends SurfaceView implements SurfaceHolder.Callback
     private final ScheduledExecutorService executorService;
     private boolean gameOverFlag = false;
     public static int score = 0;
-    public static boolean needMusic;
+    public static boolean needMusic = true;
     protected boolean bossFlag = false;
+    private boolean isBossBgmPlaying = false;
 
     //敌机工厂
     protected AircraftFactory factory;
@@ -226,9 +227,15 @@ public abstract class Game extends SurfaceView implements SurfaceHolder.Callback
      * 控制Boss敌机是否出现
      */
     protected void generateBoss() {
-        if(needMusic){
-            //music.stopBgm();
-            music.playBossBgm();
+        boolean bossExists = isBossExist();
+
+        if (needMusic) {
+            if (bossExists && !isBossBgmPlaying) {
+                // Boss 出现，切换到 Boss BGM
+                music.stopBgm();
+                music.playBossBgm();
+                isBossBgmPlaying = true;
+            }
         }
     }
 
@@ -339,6 +346,11 @@ public abstract class Game extends SurfaceView implements SurfaceHolder.Callback
                     enemyAircrafts.get(i).decreaseHp(bullet.getPower());
 
                     bullet.vanish();
+
+                    if (needMusic) {
+                        music.hitSP();   // <<< 关键：在这里播放
+                    }
+
                     if (enemyAircrafts.get(i).notValid()) {
 
                         props.addAll(enemyAircrafts.get(i).dropProps());
@@ -348,12 +360,13 @@ public abstract class Game extends SurfaceView implements SurfaceHolder.Callback
                             addScore(10);
                         }else if(enemyAircrafts.get(i) instanceof EliteEnemy){
                             addScore(20);
-                        }else if(enemyAircrafts.get(i) instanceof BossEnemy){
+                        }else if (enemyAircrafts.get(i) instanceof BossEnemy) {
                             addScore(50);
 
-                            if(needMusic){
-                                //music.stopBossBgm();
-                                music.playBgm();
+                            if (needMusic) {
+                                music.stopBossBgm();   // 停止 Boss BGM
+                                music.playBgm();       // 切回普通 BGM
+                                isBossBgmPlaying = false;
                             }
                         }
 
@@ -430,9 +443,9 @@ public abstract class Game extends SurfaceView implements SurfaceHolder.Callback
             System.out.println("Game Over!");
 
             if(needMusic){
-                music.gameOverbgm();
                 music.stopBgm();
                 music.stopBossBgm();
+                music.gameOverbgm();
             }
 
             if(LauncherActivity.isOnline){

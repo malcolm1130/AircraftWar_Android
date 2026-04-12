@@ -21,22 +21,26 @@ public class MediumGame extends Game {
         cycleDuration = 480;
         enemyMaxNumber = 6;
         threshold = 500;
-        BOSS_ENEMY_HP = 300;
+        BOSS_ENEMY_HP = 500;
     }
 
-    @Override
-    protected void generateBoss() {
+@Override
+protected void generateBoss() {
 
-        if(Game.score >= threshold){
-            if(!isBossExist()){
-                super.generateBoss();
-                factory = new BossEnemyFactory();
-                enemyAircrafts.add(factory.createAircraft(5,0, BOSS_ENEMY_HP));
-                System.out.println("产生boss敌机!普通模式BOSS机血量不随出现次数提升！");
-            }
-            threshold = threshold + 500;
+    if (Game.score >= threshold) {
+
+        if (!isBossExist()) {
+            factory = new BossEnemyFactory();
+            enemyAircrafts.add(
+                factory.createAircraft(5, 0, BOSS_ENEMY_HP)
+            );
+            super.generateBoss();
+
+            System.out.println("产生boss敌机!普通模式BOSS机血量不随出现次数提升！");
         }
+        threshold += 500;
     }
+}
 
     @Override
     protected void addEnemy() {

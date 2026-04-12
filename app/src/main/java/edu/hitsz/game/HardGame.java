@@ -19,27 +19,29 @@ public class HardGame extends Game {
         cycleDuration = 400;
         enemyMaxNumber = 8;
         threshold = 300;
-        BOSS_ENEMY_HP = 500;
+        BOSS_ENEMY_HP = 800;
     }
 
     private int BossNum=0;
 
-    @Override
-    protected void generateBoss() {
+@Override
+protected void generateBoss() {
 
-        if(Game.score >= threshold){
-            if(!isBossExist()){
-                super.generateBoss();
-                factory = new BossEnemyFactory();
-                BOSS_ENEMY_HP = (BossNum==0)?BOSS_ENEMY_HP:BOSS_ENEMY_HP+100;
-                enemyAircrafts.add(factory.createAircraft(7,0,BOSS_ENEMY_HP));
-                BossNum++;
-                System.out.println("第"+BossNum+"次产生boss敌机!当前总血量："+BOSS_ENEMY_HP);
-            }
-            threshold = threshold + 300;
+    if (Game.score >= threshold) {
+
+        if (!isBossExist()) {
+            factory = new BossEnemyFactory();
+            BOSS_ENEMY_HP = (BossNum == 0) ? BOSS_ENEMY_HP : BOSS_ENEMY_HP + 100;
+            enemyAircrafts.add(factory.createAircraft(7, 0, BOSS_ENEMY_HP));
+            BossNum++;
+            super.generateBoss();
+
+            System.out.println("第" + BossNum + "次产生boss敌机!当前总血量：" + BOSS_ENEMY_HP);
         }
-    }
 
+        threshold += 300;
+    }
+}
     @Override
     protected void addEnemy() {
         if (enemyAircrafts.size() < enemyMaxNumber) {

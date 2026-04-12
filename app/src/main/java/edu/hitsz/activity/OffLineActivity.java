@@ -29,6 +29,8 @@ public class OffLineActivity extends AppCompatActivity {
         bgm = findViewById(R.id.bgm);
 
         getScreenHW();
+        Game.needMusic = true;
+        bgm.setChecked(true);
 
         Intent intent = new Intent(OffLineActivity.this, GameActivity.class);
         medium_btn.setOnClickListener(view -> {
