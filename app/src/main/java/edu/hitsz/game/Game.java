@@ -75,6 +75,8 @@ public abstract class Game extends SurfaceView implements SurfaceHolder.Callback
     float clickX = 0, clickY=0;
     private int backGroundTop = 0;
 
+    private Bitmap scaledBackground; // 缩放后的背景图，用于满屏绘制
+
     private final ScheduledExecutorService executorService;
     private boolean gameOverFlag = false;
     public static int score = 0;
@@ -485,18 +487,44 @@ public abstract class Game extends SurfaceView implements SurfaceHolder.Callback
         }
     }
 
+    /**
+     * 根据当前窗口高度生成适配屏幕的背景图
+     */
+    private void prepareScaledBackground() {
+        if (backGround == null || MainActivity.WINDOW_HEIGHT <= 0) {
+            return;
+        }
+
+        int targetHeight = MainActivity.WINDOW_HEIGHT;
+        int targetWidth = (int) (backGround.getWidth() * (targetHeight / (float) backGround.getHeight()));
+
+        // 释放旧的缩放图
+        if (scaledBackground != null && !scaledBackground.isRecycled()) {
+            scaledBackground.recycle();
+        }
+
+        scaledBackground = Bitmap.createScaledBitmap(backGround, targetWidth, targetHeight, true);
+    }
+
     public void draw() {
         canvas = surfaceHolder.lockCanvas();
         if(surfaceHolder == null || canvas == null){
             return;
         }
 
-        //绘制背景，图片滚动
-        canvas.drawBitmap(backGround,0,this.backGroundTop-backGround.getHeight(),mPaint);
-        canvas.drawBitmap(backGround,0,this.backGroundTop,mPaint);
-        backGroundTop +=1;
-        if (backGroundTop == MainActivity.WINDOW_HEIGHT)
+        //绘制背景，图片滚动（使用预缩放背景图，开局即满屏）
+        if (scaledBackground != null) {
+            canvas.drawBitmap(scaledBackground, 0, this.backGroundTop - scaledBackground.getHeight(), mPaint);
+            canvas.drawBitmap(scaledBackground, 0, this.backGroundTop, mPaint);
+        } else {
+            // 降级方案：若缩放图未准备好，仍用原图（可能会出现短暂黑边）
+            canvas.drawBitmap(backGround, 0, this.backGroundTop - backGround.getHeight(), mPaint);
+            canvas.drawBitmap(backGround, 0, this.backGroundTop, mPaint);
+        }
+        backGroundTop += 1;
+        if (backGroundTop >= MainActivity.WINDOW_HEIGHT) {  // 建议改为 >=，更稳健
             this.backGroundTop = 0;
+        }
 
         //先绘制子弹，后绘制飞机
         paintImageWithPositionRevised(props); //敌机子弹
@@ -562,6 +590,7 @@ public abstract class Game extends SurfaceView implements SurfaceHolder.Callback
     public void surfaceChanged(@NonNull SurfaceHolder surfaceHolder, int i, int i1, int i2) {
         MainActivity.WINDOW_WIDTH = i1;
         MainActivity.WINDOW_HEIGHT = i2;
+        prepareScaledBackground();
     }
 
     @Override
